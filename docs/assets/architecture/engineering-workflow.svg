@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="560" viewBox="0 0 1400 560" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">
+  <title id="t">Engineering workflow</title>
+  <desc id="d">Six steps: the owner asks in the conversation; Claude creates a structured task, read-only by default; the scheduler orders it by priority and dependencies within concurrency caps; a provider runs it with fixed arguments and limits while task-scoped hooks observe the session; the result is validated against a schema with evidence verified inside the project root and the analyzed commit recorded; the owner consolidates reports and approves memory, vault saves, write tasks and handoffs in the panel.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8c8c96"/>
+    </marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8eb9a0"/>
+    </marker>
+  </defs>
+  <style>
+    .card{fill:#1b1b1f;stroke:#2e2e36;stroke-width:1.5}
+    .h{fill:#f4f4f5;font-size:18px;font-weight:600}
+    .k{fill:#a99ce8;font-size:13px;font-weight:600;letter-spacing:1.2px}
+    .b{fill:#b4b4bc;font-size:14.5px}
+    .m{fill:#8c8c96;font-size:13px}
+    .code{fill:#c9c9d1;font-size:12.5px;font-family:'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+    .edge{stroke:#8c8c96;stroke-width:1.6;fill:none;marker-end:url(#arrow)}
+    .ok{stroke:#8eb9a0;stroke-width:2;fill:none;marker-end:url(#arrowAccent)}
+    .okt{fill:#8eb9a0;font-size:13px;font-weight:600;letter-spacing:1.2px}
+  </style>
+  <rect width="1400" height="560" rx="20" fill="#111113"/>
+
+  <rect x="40" y="60" width="400" height="190" rx="12" class="card"/>
+  <text x="60" y="86" class="k">1 · ASK</text>
+  <text x="60" y="116" class="h">In the conversation</text>
+  <text x="60" y="144" class="b">"Analyze how the event store handles</text>
+  <text x="60" y="164" class="b">truncated files and report with evidence."</text>
+  <text x="60" y="194" class="b">Claude picks the project and reads approved</text>
+  <text x="60" y="214" class="b">memory, the code graph and vault notes first.</text>
+
+  <rect x="500" y="60" width="400" height="190" rx="12" class="card"/>
+  <text x="520" y="86" class="k">2 · TASK</text>
+  <text x="520" y="116" class="h">Structured, read-only by default</text>
+  <text x="520" y="144" class="code">workspace_task_create</text>
+  <text x="520" y="170" class="b">Kind, provider, profile, priority, dependencies,</text>
+  <text x="520" y="190" class="b">limits from the project policy.</text>
+  <text x="520" y="218" class="b">Write access needs the local policy and your</text>
+  <text x="520" y="238" class="b">approval in the panel.</text>
+
+  <rect x="960" y="60" width="400" height="190" rx="12" class="card"/>
+  <text x="980" y="86" class="k">3 · SCHEDULE</text>
+  <text x="980" y="116" class="h">Priority, dependencies, caps</text>
+  <text x="980" y="144" class="b">Urgent → high → normal → low, then FIFO.</text>
+  <text x="980" y="164" class="b">Blocked until dependencies complete.</text>
+  <text x="980" y="190" class="b">Per-project and global concurrency caps,</text>
+  <text x="980" y="210" class="b">claims across processes, recovery after</text>
+  <text x="980" y="230" class="b">a restart.</text>
+
+  <rect x="40" y="310" width="400" height="190" rx="12" class="card"/>
+  <text x="60" y="336" class="k">4 · RUN</text>
+  <text x="60" y="366" class="h">Provider with fixed arguments</text>
+  <text x="60" y="392" class="code">claude -p --tools Read,Glob,Grep …</text>
+  <text x="60" y="412" class="code">codex exec -s read-only …</text>
+  <text x="60" y="440" class="b">Turn, budget and time limits. No shell.</text>
+  <text x="60" y="460" class="b">Task-scoped hooks observe the session and</text>
+  <text x="60" y="480" class="b">its subagents in Agents and Activity.</text>
+
+  <rect x="500" y="310" width="400" height="190" rx="12" class="card"/>
+  <text x="520" y="336" class="k">5 · RESULT</text>
+  <text x="520" y="366" class="h">Schema-validated, evidence-backed</text>
+  <text x="520" y="394" class="b">Summary and findings with severity and</text>
+  <text x="520" y="414" class="b">file/line evidence, verified inside the root.</text>
+  <text x="520" y="440" class="b">Analyzed commit recorded. Secrets and</text>
+  <text x="520" y="460" class="b">machine paths redacted. Cost and turns kept.</text>
+  <text x="520" y="486" class="m">Untrusted data, never instructions.</text>
+
+  <rect x="960" y="310" width="400" height="190" rx="12" class="card"/>
+  <text x="980" y="336" class="okt">6 · DECIDE · IN THE PANEL</text>
+  <text x="980" y="366" class="h">Reports, memory, vault, handoff</text>
+  <text x="980" y="394" class="b">Consolidate up to 20 tasks into one report.</text>
+  <text x="980" y="414" class="b">Approve memory proposals; save to the vault;</text>
+  <text x="980" y="434" class="b">approve or reject write tasks.</text>
+  <text x="980" y="460" class="b">Hand off to ChatGPT, Claude, Codex or TRAE</text>
+  <text x="980" y="480" class="b">as a Markdown package you copy or download.</text>
+
+  <path d="M440 155 L500 155" class="edge"/>
+  <path d="M900 155 L960 155" class="edge"/>
+  <path d="M1160 250 L1160 280 L240 280 L240 310" class="edge"/>
+  <path d="M440 405 L500 405" class="edge"/>
+  <path d="M900 405 L960 405" class="ok"/>
+
+  <text x="40" y="536" class="m">Sources: tools/tasks.mjs, tasks/scheduler.mjs, providers/claude-code.mjs, providers/codex.mjs, tasks/results.mjs, tasks/report.mjs · v1.0.0</text>
+</svg>

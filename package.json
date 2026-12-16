@@ -1,0 +1,40 @@
+{
+  "name": "agent-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.2 <23"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "prepare": "node build.mjs",
+    "pretest": "node build.mjs",
+    "test": "node --test --import ./test/setup.mjs test/*.test.mjs",
+    "start": "node server.mjs",
+    "deploy": "node deploy/cli.mjs",
+    "events": "node events/cli.mjs",
+    "admin": "node admin/cli.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.5.0",
+    "@modelcontextprotocol/ext-apps": "2.0.4",
+    "@modelcontextprotocol/server": "2.5.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "jsdom": "31.2.0"
+  },
+  "description": "Local-first, read-only engineering command center rendered inside Claude Desktop through MCP Apps.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fabriirguez/Agent-Workspace.git"
+  },
+  "homepage": "https://github.com/fabriirguez/Agent-Workspace#readme",
+  "bugs": {
+    "url": "https://github.com/fabriirguez/Agent-Workspace/issues"
+  },
+  "author": "Fabricio Andree Rodríguez Laura"
+}

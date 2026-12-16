@@ -1,0 +1,258 @@
+{
+ "nodes": [
+  {
+   "id": "mod_app",
+   "label": "app.py",
+   "file_type": "code",
+   "source_file": "src/app.py",
+   "source_location": "L1",
+   "norm_label": "app.py",
+   "_origin": "ast"
+  },
+  {
+   "id": "app_App",
+   "label": "App",
+   "file_type": "code",
+   "source_file": "src/app.py",
+   "source_location": "L4",
+   "norm_label": "app",
+   "_origin": "ast"
+  },
+  {
+   "id": "app_run",
+   "label": ".run()",
+   "file_type": "code",
+   "source_file": "src/app.py",
+   "source_location": "L8",
+   "norm_label": ".run()",
+   "_origin": "ast"
+  },
+  {
+   "id": "app_main",
+   "label": "main()",
+   "file_type": "code",
+   "source_file": "src/app.py",
+   "source_location": "L13",
+   "norm_label": "main()",
+   "_origin": "ast"
+  },
+  {
+   "id": "util_slugify",
+   "label": "slugify()",
+   "file_type": "code",
+   "source_file": "src/util.py",
+   "source_location": "L3",
+   "norm_label": "slugify()",
+   "_origin": "ast"
+  },
+  {
+   "id": "util_now",
+   "label": "now()",
+   "file_type": "code",
+   "source_file": "src/util.py",
+   "source_location": "L6",
+   "norm_label": "now()",
+   "_origin": "ast"
+  },
+  {
+   "id": "mod_db",
+   "label": "db.py",
+   "file_type": "code",
+   "source_file": "src/db.py",
+   "source_location": "L1",
+   "norm_label": "db.py",
+   "_origin": "ast"
+  },
+  {
+   "id": "db_Database",
+   "label": "Database",
+   "file_type": "code",
+   "source_file": "src/db.py",
+   "source_location": "L1",
+   "norm_label": "database",
+   "_origin": "ast"
+  },
+  {
+   "id": "db_save",
+   "label": ".save()",
+   "file_type": "code",
+   "source_file": "src/db.py",
+   "source_location": "L6",
+   "norm_label": ".save()",
+   "_origin": "ast"
+  },
+  {
+   "id": "db_load",
+   "label": ".load()",
+   "file_type": "code",
+   "source_file": "src/db.py",
+   "source_location": "L9",
+   "norm_label": ".load()",
+   "_origin": "ast"
+  },
+  {
+   "id": "web_handler",
+   "label": "handler()",
+   "file_type": "code",
+   "source_file": "src/web.js",
+   "source_location": "L2",
+   "norm_label": "handler()",
+   "_origin": "ast"
+  },
+  {
+   "id": "view_render",
+   "label": "render()",
+   "file_type": "code",
+   "source_file": "src/view.js",
+   "source_location": "L1",
+   "norm_label": "render()",
+   "_origin": "ast"
+  }
+ ],
+ "links": [
+  {
+   "source": "mod_app",
+   "target": "app_App",
+   "relation": "contains",
+   "context": "contains",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "source_file": "src/app.py",
+   "source_location": "L1",
+   "weight": 1
+  },
+  {
+   "source": "mod_app",
+   "target": "app_main",
+   "relation": "contains",
+   "context": "contains",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "source_file": "src/app.py",
+   "source_location": "L1",
+   "weight": 1
+  },
+  {
+   "source": "app_main",
+   "target": "app_App",
+   "relation": "calls",
+   "context": "calls",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "source_file": "src/app.py",
+   "source_location": "L1",
+   "weight": 1
+  },
+  {
+   "source": "app_App",
+   "target": "app_run",
+   "relation": "method",
+   "context": "method",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "source_file": "src/app.py",
+   "source_location": "L1",
+   "weight": 1
+  },
+  {
+   "source": "app_run",
+   "target": "util_slugify",
+   "relation": "calls",
+   "context": "calls",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "source_file": "src/app.py",
+   "source_location": "L1",
+   "weight": 1
+  },
+  {
+   "source": "app_run",
+   "target": "util_now",
+   "relation": "calls",
+   "context": "calls",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "source_file": "src/app.py",
+   "source_location": "L1",
+   "weight": 1
+  },
+  {
+   "source": "app_App",
+   "target": "db_Database",
+   "relation": "uses",
+   "context": "uses",
+   "confidence": "INFERRED",
+   "confidence_score": 1,
+   "source_file": "src/app.py",
+   "source_location": "L1",
+   "weight": 1
+  },
+  {
+   "source": "mod_app",
+   "target": "db_Database",
+   "relation": "imports",
+   "context": "imports",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "source_file": "src/app.py",
+   "source_location": "L1",
+   "weight": 1
+  },
+  {
+   "source": "mod_db",
+   "target": "db_Database",
+   "relation": "contains",
+   "context": "contains",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "source_file": "src/app.py",
+   "source_location": "L1",
+   "weight": 1
+  },
+  {
+   "source": "db_Database",
+   "target": "db_save",
+   "relation": "method",
+   "context": "method",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "source_file": "src/app.py",
+   "source_location": "L1",
+   "weight": 1
+  },
+  {
+   "source": "db_Database",
+   "target": "db_load",
+   "relation": "method",
+   "context": "method",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "source_file": "src/app.py",
+   "source_location": "L1",
+   "weight": 1
+  },
+  {
+   "source": "web_handler",
+   "target": "view_render",
+   "relation": "calls",
+   "context": "calls",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1,
+   "source_file": "src/app.py",
+   "source_location": "L1",
+   "weight": 1
+  }
+ ],
+ "hyperedges": [],
+ "input_tokens": 0,
+ "output_tokens": 0,
+ "failed_sources": [],
+ "extracted_sources": [
+  "src/app.py",
+  "src/db.py",
+  "src/util.py",
+  "src/web.js",
+  "src/view.js"
+ ],
+ "directed": false
+}

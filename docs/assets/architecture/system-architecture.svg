@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">
+  <title id="t">Agent Workspace system architecture</title>
+  <desc id="d">Claude Desktop holds the conversation and the MCP Apps panel. Both talk over stdio MCP to the Agent Workspace server, which exposes 25 tools: 17 to the model and the panel, 8 to the panel only, where the owner approves. The server runs task orchestration, the agent event engine, the knowledge engine, project memory and the registry with policies. Providers are the Claude Code and Codex CLIs with fixed arguments; TRAE is observation and handoff only; ChatGPT is handoff only. State lives in the local workspace folder and in each project root. Releases move from the development tree to staging and production.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8c8c96"/>
+    </marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#a99ce8"/>
+    </marker>
+  </defs>
+  <style>
+    .card{fill:#1b1b1f;stroke:#2e2e36;stroke-width:1.5}
+    .region{fill:#151518;stroke:#2a2a31;stroke-width:1.5;stroke-dasharray:6 6}
+    .h{fill:#f4f4f5;font-size:19px;font-weight:600}
+    .k{fill:#a99ce8;font-size:13px;font-weight:600;letter-spacing:1.2px}
+    .b{fill:#b4b4bc;font-size:15px}
+    .m{fill:#8c8c96;font-size:13px}
+    .code{fill:#c9c9d1;font-size:13.5px;font-family:'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+    .edge{stroke:#8c8c96;stroke-width:1.6;fill:none;marker-end:url(#arrow)}
+    .accent{stroke:#a99ce8;stroke-width:2;fill:none;marker-end:url(#arrowAccent)}
+    .ok{fill:#8eb9a0}
+  </style>
+  <rect width="1400" height="820" rx="20" fill="#111113"/>
+
+  <!-- Claude Desktop -->
+  <rect x="40" y="56" width="360" height="420" rx="16" class="region"/>
+  <text x="64" y="86" class="k">CLAUDE DESKTOP</text>
+  <rect x="64" y="104" width="312" height="130" rx="12" class="card"/>
+  <text x="84" y="134" class="h">Conversation</text>
+  <text x="84" y="160" class="b">Claude coordinates engineering work</text>
+  <text x="84" y="182" class="b">with the 17 model-visible tools.</text>
+  <text x="84" y="214" class="m">Cannot approve anything.</text>
+
+  <rect x="64" y="254" width="312" height="196" rx="12" class="card"/>
+  <text x="84" y="284" class="h">MCP Apps panel</text>
+  <text x="84" y="310" class="b">Nine sections: Overview, Agents, Tasks,</text>
+  <text x="84" y="332" class="b">Activity, Knowledge, Memory, Reports,</text>
+  <text x="84" y="354" class="b">Integrations, Settings.</text>
+  <circle cx="92" cy="392" r="5" class="ok"/>
+  <text x="106" y="397" class="b">Owner approvals through 8 app-only tools</text>
+  <text x="106" y="419" class="m">write tasks, memory, vault, refresh, settings</text>
+
+  <!-- Server -->
+  <rect x="470" y="56" width="500" height="520" rx="16" class="region"/>
+  <text x="494" y="86" class="k">AGENT WORKSPACE SERVER · NODE 22 · STDIO MCP</text>
+  <text x="494" y="112" class="m">25 tools · strict input and output schemas · no shell · no transcripts</text>
+
+  <rect x="494" y="130" width="220" height="118" rx="12" class="card"/>
+  <text x="510" y="158" class="h">Task orchestration</text>
+  <text x="510" y="182" class="b">Priorities, dependencies,</text>
+  <text x="510" y="202" class="b">concurrency caps, claims,</text>
+  <text x="510" y="222" class="b">timeouts, recovery.</text>
+
+  <rect x="726" y="130" width="220" height="118" rx="12" class="card"/>
+  <text x="742" y="158" class="h">Agent event engine</text>
+  <text x="742" y="182" class="b">Hook collector, pseudonyms,</text>
+  <text x="742" y="202" class="b">verified hierarchy,</text>
+  <text x="742" y="222" class="b">observed vs inferred states.</text>
+
+  <rect x="494" y="264" width="220" height="118" rx="12" class="card"/>
+  <text x="510" y="292" class="h">Knowledge</text>
+  <text x="510" y="316" class="b">Graphify graphs, bounded</text>
+  <text x="510" y="336" class="b">views; Markdown vaults,</text>
+  <text x="510" y="356" class="b">saves never overwrite.</text>
+
+  <rect x="726" y="264" width="220" height="118" rx="12" class="card"/>
+  <text x="742" y="292" class="h">Project memory</text>
+  <text x="742" y="316" class="b">Approved records only,</text>
+  <text x="742" y="336" class="b">provenance, retention,</text>
+  <text x="742" y="356" class="b">context and handoff packages.</text>
+
+  <rect x="494" y="398" width="452" height="150" rx="12" class="card"/>
+  <text x="510" y="426" class="h">Registry, policy and results</text>
+  <text x="510" y="450" class="b">Projects with validated roots; fails closed. Policies that widen</text>
+  <text x="510" y="470" class="b">access change only through the local admin CLI.</text>
+  <text x="510" y="494" class="b">Results are schema-validated and evidence is verified inside the</text>
+  <text x="510" y="514" class="b">project root. Secrets and paths are redacted before they leave.</text>
+  <text x="510" y="536" class="code">~/.agent-workspace · config · events · tasks · memory</text>
+
+  <!-- Providers -->
+  <rect x="1040" y="56" width="320" height="520" rx="16" class="region"/>
+  <text x="1064" y="86" class="k">PROVIDERS · FIXED ARGUMENTS, NO SHELL</text>
+
+  <rect x="1064" y="104" width="272" height="112" rx="12" class="card"/>
+  <text x="1080" y="132" class="h">Claude Code CLI</text>
+  <text x="1080" y="156" class="code">claude -p --tools Read,Glob,Grep</text>
+  <text x="1080" y="178" class="b">Limits on turns, budget and time.</text>
+  <text x="1080" y="200" class="b">Task-scoped hooks observe the run.</text>
+
+  <rect x="1064" y="232" width="272" height="96" rx="12" class="card"/>
+  <text x="1080" y="260" class="h">Codex CLI</text>
+  <text x="1080" y="284" class="code">codex exec -s read-only</text>
+  <text x="1080" y="306" class="b">Independent reviews, by policy only.</text>
+
+  <rect x="1064" y="344" width="272" height="80" rx="12" class="card"/>
+  <text x="1080" y="372" class="h">TRAE</text>
+  <text x="1080" y="396" class="b">Observed through hooks. Handoff only.</text>
+
+  <rect x="1064" y="440" width="272" height="80" rx="12" class="card"/>
+  <text x="1080" y="468" class="h">ChatGPT</text>
+  <text x="1080" y="492" class="b">Handoff packages only. No API, no login.</text>
+
+  <text x="1064" y="548" class="m">Nothing is reported as connected without evidence.</text>
+
+  <!-- Project roots -->
+  <rect x="470" y="600" width="500" height="92" rx="12" class="card"/>
+  <text x="494" y="628" class="h">Project roots (read; writes only on approval)</text>
+  <text x="494" y="652" class="code">graphify-out/graph.json   vault/*.md   .git/HEAD (analyzed revision)</text>
+  <text x="494" y="676" class="m">Canonical folders under home, no symbolic links. Providers run inside the root.</text>
+
+  <!-- Environments -->
+  <rect x="40" y="600" width="360" height="92" rx="12" class="card"/>
+  <text x="64" y="628" class="h">Environments</text>
+  <text x="64" y="652" class="b">dev tree → staging → production, verified releases,</text>
+  <text x="64" y="674" class="b">rollback. Claude Desktop never runs the dev tree.</text>
+
+  <!-- edges -->
+  <path d="M376 170 L470 170" class="edge"/>
+  <text x="392" y="160" class="m">tools</text>
+  <path d="M376 350 L470 350" class="accent"/>
+  <text x="384" y="340" class="k">APPROVALS</text>
+  <path d="M970 180 L1064 180" class="edge"/>
+  <text x="986" y="170" class="m">spawn</text>
+  <path d="M970 300 L1064 300" class="edge"/>
+  <path d="M720 576 L720 600" class="edge"/>
+
+  <text x="40" y="760" class="m">Sources: server.mjs, tools/, tasks/, events/, knowledge/, memory/, providers/, workspace/, deploy/ · v1.0.0</text>
+  <text x="40" y="784" class="m">Model-visible tools accept no filesystem paths; the vault tool resolves note paths only against the vault index.</text>
+</svg>

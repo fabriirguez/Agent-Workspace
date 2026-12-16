@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="620" viewBox="0 0 1400 620" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">
+  <title id="t">Agent event engine and verified hierarchy</title>
+  <desc id="d">Claude Code hooks emit ten lifecycle events. The collector filters them to configured projects, keeps allowlisted metadata with keyed pseudonyms and appends JSONL. The projection builds sessions and agents: a parent is verified only from an Agent or Task tool result; otherwise the agent is a session member or its parent is unknown. States are observed or inferred, with liveness from the Claude Code CLI. The reader serves the Agents and Activity sections and the agent tools.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8c8c96"/>
+    </marker>
+  </defs>
+  <style>
+    .card{fill:#1b1b1f;stroke:#2e2e36;stroke-width:1.5}
+    .h{fill:#f4f4f5;font-size:19px;font-weight:600}
+    .k{fill:#a99ce8;font-size:13px;font-weight:600;letter-spacing:1.2px}
+    .b{fill:#b4b4bc;font-size:15px}
+    .m{fill:#8c8c96;font-size:13px}
+    .code{fill:#c9c9d1;font-size:13px;font-family:'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+    .edge{stroke:#8c8c96;stroke-width:1.6;fill:none;marker-end:url(#arrow)}
+    .tree{stroke:#a99ce8;stroke-width:2;fill:none}
+    .chip{fill:#232329;stroke:#34343c}
+    .chipt{fill:#d9d9e0;font-size:12px}
+  </style>
+  <rect width="1400" height="620" rx="20" fill="#111113"/>
+
+  <!-- 1 hooks -->
+  <rect x="40" y="60" width="300" height="236" rx="12" class="card"/>
+  <text x="60" y="86" class="k">1 · CLAUDE CODE HOOKS</text>
+  <text x="60" y="116" class="h">Ten lifecycle events</text>
+  <text x="60" y="144" class="code">SessionStart  SessionEnd</text>
+  <text x="60" y="166" class="code">SubagentStart SubagentStop</text>
+  <text x="60" y="188" class="code">PreToolUse  PostToolUse</text>
+  <text x="60" y="210" class="code">PostToolUseFailure</text>
+  <text x="60" y="232" class="code">Stop  StopFailure  Interrupt</text>
+  <text x="60" y="262" class="m">Async hooks, matcher Agent|Task|SendMessage.</text>
+  <text x="60" y="282" class="m">Task-scoped, or user-level once approved.</text>
+
+  <!-- 2 collector -->
+  <rect x="390" y="60" width="300" height="236" rx="12" class="card"/>
+  <text x="410" y="86" class="k">2 · COLLECTOR</text>
+  <text x="410" y="116" class="h">Filter, allowlist, append</text>
+  <text x="410" y="144" class="b">Drops events outside configured</text>
+  <text x="410" y="164" class="b">project roots before writing.</text>
+  <text x="410" y="190" class="b">Keeps lifecycle metadata only:</text>
+  <text x="410" y="210" class="b">no prompts, outputs, paths or env.</text>
+  <text x="410" y="236" class="b">Ids become keyed pseudonyms</text>
+  <text x="410" y="256" class="b">(HMAC, per-project key).</text>
+  <text x="410" y="282" class="m">Bounded: 4 MiB input, 8 s. Silent, exit 0.</text>
+
+  <!-- 3 projection -->
+  <rect x="740" y="60" width="300" height="236" rx="12" class="card"/>
+  <text x="760" y="86" class="k">3 · PROJECTION</text>
+  <text x="760" y="116" class="h">Evidence, never guesses</text>
+  <text x="760" y="144" class="b">Verified parent: only from an</text>
+  <text x="760" y="164" class="b">Agent/Task tool result naming the child.</text>
+  <text x="760" y="190" class="b">Otherwise: session membership,</text>
+  <text x="760" y="210" class="b">or unknown parent with a conflict flag.</text>
+  <text x="760" y="236" class="b">Observed states from hooks; inferred</text>
+  <text x="760" y="256" class="b">states labelled, liveness from the CLI.</text>
+  <text x="760" y="282" class="m">Ordering, timing, names, pids: never evidence.</text>
+
+  <!-- 4 reader -->
+  <rect x="1090" y="60" width="270" height="236" rx="12" class="card"/>
+  <text x="1110" y="86" class="k">4 · READER AND PANEL</text>
+  <text x="1110" y="116" class="h">Agents · Activity</text>
+  <text x="1110" y="144" class="b">Display handles, not ids.</text>
+  <text x="1110" y="164" class="b">Sessions launched by tasks</text>
+  <text x="1110" y="184" class="b">carry their task handle.</text>
+  <text x="1110" y="210" class="code">workspace_agents</text>
+  <text x="1110" y="232" class="code">workspace_agent_detail</text>
+  <text x="1110" y="262" class="m">24 h window by default,</text>
+  <text x="1110" y="282" class="m">up to 14 days.</text>
+
+  <path d="M340 178 L390 178" class="edge"/>
+  <path d="M690 178 L740 178" class="edge"/>
+  <path d="M1040 178 L1090 178" class="edge"/>
+
+  <!-- example tree -->
+  <rect x="40" y="336" width="1320" height="244" rx="12" class="card"/>
+  <text x="60" y="362" class="k">WHAT THE PANEL SHOWS · A REAL SHAPE FROM THE HOST ACCEPTANCE</text>
+  <text x="60" y="396" class="h">Session 1</text>
+  <rect x="150" y="380" width="128" height="24" rx="12" class="chip"/><text x="162" y="397" class="chipt">Ended · observed</text>
+  <path d="M72 404 L72 444 L100 444" class="tree"/>
+  <text x="108" y="450" class="h">Main thread</text>
+  <rect x="236" y="434" width="78" height="24" rx="12" class="chip"/><text x="248" y="451" class="chipt">Agents: 2</text>
+  <path d="M120 458 L120 498 L148 498" class="tree"/>
+  <path d="M120 498 L120 548 L148 548" class="tree"/>
+  <text x="156" y="504" class="h">Agent 1</text>
+  <text x="236" y="504" class="code">Explore</text>
+  <rect x="316" y="488" width="136" height="24" rx="12" class="chip"/><text x="328" y="505" class="chipt">Stopped · observed</text>
+  <rect x="462" y="488" width="112" height="24" rx="12" class="chip"/><text x="474" y="505" class="chipt">Verified parent</text>
+  <rect x="584" y="488" width="92" height="24" rx="12" class="chip"/><text x="596" y="505" class="chipt">Background</text>
+  <text x="156" y="554" class="h">Agent 2</text>
+  <text x="236" y="554" class="code">Explore</text>
+  <rect x="316" y="538" width="136" height="24" rx="12" class="chip"/><text x="328" y="555" class="chipt">Stopped · observed</text>
+  <rect x="462" y="538" width="112" height="24" rx="12" class="chip"/><text x="474" y="555" class="chipt">Verified parent</text>
+  <rect x="584" y="538" width="92" height="24" rx="12" class="chip"/><text x="596" y="555" class="chipt">Background</text>
+
+  <text x="760" y="400" class="b">Verified parent: the launch result named the agent.</text>
+  <text x="760" y="426" class="b">Membership only: ran in the session; parent not proven.</text>
+  <text x="760" y="452" class="b">Unknown parent: contradictory evidence, flagged as a conflict.</text>
+  <text x="760" y="478" class="b">Background / foreground: from the launch result status.</text>
+  <text x="760" y="504" class="b">Stopped means a stop was observed, never that the work succeeded.</text>
+  <text x="760" y="540" class="m">Sources: events/collector.mjs, events/projection.mjs, events/reader.mjs, docs/ADR-004 · v1.0.0</text>
+</svg>

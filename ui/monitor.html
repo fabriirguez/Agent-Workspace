@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Workspace</title>
+<style>
+:root{color-scheme:light dark;font:14px/1.45 var(--font-sans,system-ui,sans-serif);
+--bg:var(--color-background-primary,light-dark(#f8f7f4,#191918));
+--card:var(--color-background-secondary,light-dark(#fff,#252523));
+--fg:var(--color-text-primary,light-dark(#232321,#f2f0ec));
+--muted:var(--color-text-secondary,light-dark(#62625c,#aaa8a1));
+--line:var(--color-border-primary,light-dark(#dbd8d1,#41413d));
+--accent:light-dark(#95583e,#e3a98d);
+--ok:light-dark(#2f7a4a,#7fd49a);--warn:light-dark(#a8640f,#f0b35a);--bad:light-dark(#b23a3a,#f08a8a);
+--radius:var(--border-radius-md,10px);
+--c0:light-dark(#4e79a7,#8fb3dc);--c1:light-dark(#d1762c,#f0a868);--c2:light-dark(#3d8b6a,#7fcfa8);--c3:light-dark(#b0476b,#e58fae);--c4:light-dark(#7a5ea8,#b9a1e0);--c5:light-dark(#9a7b2f,#d9bd6f);--c6:light-dark(#2f8a96,#7fd0db);--c7:light-dark(#6b6b63,#b5b3aa);
+}
+*{box-sizing:border-box}
+body{margin:0;padding:14px 16px;background:var(--bg);color:var(--fg);min-width:0}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+h1{font-size:18px;margin:0;line-height:1.2}
+h2{font-size:14px;margin:12px 0 6px}
+h3{font-size:13px;margin:12px 0 4px}
+p{margin:4px 0;color:var(--muted);font-size:12px}
+.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:11px;color:var(--muted);white-space:nowrap}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.badge[data-state=connected]::before{background:var(--ok)}
+.badge[data-state=connecting]::before{background:var(--warn)}
+.badge[data-state=disconnected]::before,.badge[data-state=error]::before{background:var(--bad)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 8px}
+.controls select{flex:1 1 150px;min-width:0}
+select,button,input[type=search]{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:8px 10px;min-height:36px;min-width:0}
+button:not(:disabled){cursor:pointer}
+button:disabled,select:disabled,input:disabled{opacity:.55}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.primary{color:var(--accent);font-weight:600}
+#refresh{min-width:7.5em}
+.auto{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin:0 0 12px;font-size:12px;color:var(--muted)}
+.auto label{display:inline-flex;align-items:center;gap:6px;color:var(--fg)}
+.auto input{margin:0;accent-color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.tabs button{padding:6px 10px;min-height:32px}
+.tabs button[aria-selected=true]{color:var(--accent);border-color:var(--accent)}
+[role=tabpanel]:focus-visible{outline:none}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.counts{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;min-width:0}
+.onboarding{margin:0 0 16px;border-color:var(--accent)}.onboarding h2{margin-top:0}.onboarding code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px}
+.metric{font-size:24px;font-weight:600;display:block;line-height:1.1}
+.label{font-size:11px;color:var(--muted)}
+.session{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:7px}
+.session strong{display:block;overflow-wrap:anywhere}
+.status{border:1px solid var(--line);padding:3px 7px;border-radius:6px;color:var(--muted);font-size:12px;white-space:nowrap}
+.empty{text-align:center;padding:18px 12px}
+.empty strong{display:block;margin-bottom:4px}
+.empty button{margin-top:8px}
+#message{min-height:18px;margin:10px 0 0;font-size:12px;color:var(--accent);overflow-wrap:anywhere}
+#message[data-level=error]{color:var(--bad)}
+#message[data-level=ok]{color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:11px;color:var(--muted);line-height:1.55}
+footer .meta{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 var(--font-mono,ui-monospace,monospace);margin:0}
+code{font:12px var(--font-mono,ui-monospace,monospace);overflow-wrap:anywhere}
+.knowledge-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.knowledge-row:last-child{border:0}
+.knowledge-row code{font:12px var(--font-mono,ui-monospace,monospace)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.note{font-style:italic}
+.sub,.hint{font-size:12px;color:var(--muted)}
+.row .hint{flex-basis:100%;padding-left:20px}
+.error{color:var(--bad)}
+.chips{display:inline-flex;flex-wrap:wrap;gap:4px}
+.chip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:1px 7px;font-size:11px;line-height:1.5;color:var(--muted);white-space:nowrap}
+.chip[data-state=running]{color:var(--ok);border-color:var(--ok)}
+.chip[data-state=interrupted],.chip[data-state=active-unconfirmed]{color:var(--warn);border-color:var(--warn)}
+.chip[data-provenance=inferred]{border-style:dashed;font-style:italic}
+.chip[data-provenance=unknown]{border-style:dotted}
+.chip[data-edge=verified-immediate-parent]{color:var(--fg);border-style:solid}
+.chip[data-edge=session-membership]{border-style:dashed}
+.chip[data-edge=unknown-parent]{border-style:dotted}
+.chip.warn{color:var(--warn);border-color:var(--warn)}
+.chip.bad{color:var(--bad);border-color:var(--bad)}
+.type{color:var(--fg)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;align-items:flex-end}
+.field.wide{flex:2 1 180px}
+.field{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--muted);flex:1 1 120px;min-width:0}
+.legend{font-size:12px;color:var(--muted);margin:0 0 8px}
+.legend summary{cursor:pointer;width:max-content;max-width:100%}
+.legend ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.legend li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.agents-layout{display:grid;gap:12px;align-items:start}
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree>li{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);margin-bottom:8px;padding:4px}
+.tree ul{margin-left:11px;padding-left:9px;border-left:1px solid var(--line)}
+.tree ul.unverified{border-left:1px dashed var(--muted)}
+.tree ul.detached{border-left:1px dotted var(--muted)}
+.tree [role=treeitem]{outline:none}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:5px 6px;border-radius:6px;cursor:pointer;min-width:0}
+.row .name{overflow-wrap:anywhere}
+.tree [role=treeitem]:focus-visible>.row{outline:2px solid var(--accent);outline-offset:-2px}
+.tree [aria-selected=true]>.row{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.tree [data-context=true]>.row{opacity:.6}
+.tree [data-group=unverified]>.row .name,.tree [data-group=detached]>.row .name{font-style:italic}
+.twisty{width:12px;flex:none;color:var(--muted);text-align:center}
+[aria-expanded=true]>.row>.twisty::before{content:"\25BE"}
+[aria-expanded=false]>.row>.twisty::before{content:"\25B8"}
+.detail h2{margin-top:0;outline:none}
+.detail-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.detail-head button{padding:4px 10px;min-height:30px}
+.fields{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;margin:8px 0;font-size:12px}
+.fields dt{color:var(--muted)}
+.fields dd{margin:0;overflow-wrap:anywhere}
+.timeline{list-style:none;margin:0;padding:0}
+.event{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line);font-size:12px}
+.event:last-child{border:0}
+.event time{color:var(--muted);font-variant-numeric:tabular-nums}
+.event .kind{font-weight:600}
+.event .who{color:var(--muted)}
+.event .who span+span::before{content:"\203A";margin:0 4px}
+.plain{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.link{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;text-align:left;padding:6px 10px}
+.count{min-height:16px}
+#activity-more{margin-top:8px}
+[hidden]{display:none!important}
+/* ---- v1.0 shell ---- */
+.shell{min-width:0}
+.topbar{margin-bottom:4px}
+.controls .project-field{flex:0 1 380px;flex-direction:row;align-items:center;gap:8px;font-size:12px}
+.controls .project-field select{flex:1 1 auto}
+.frame{min-width:0}
+.tabs button{display:inline-flex;align-items:center;gap:6px}
+.nav-badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--accent);color:var(--card);font-size:10px;font-weight:700}
+.shell[data-layout=sidebar] .frame{display:grid;grid-template-columns:188px minmax(0,1fr);gap:18px;align-items:start}
+.shell[data-layout=sidebar] .tabs{flex-direction:column;flex-wrap:nowrap;border-bottom:0;border-right:1px solid var(--line);padding:0 12px 0 0;margin:0;position:sticky;top:8px}
+.shell[data-layout=sidebar] .tabs button{justify-content:space-between;width:100%;text-align:left;border-color:transparent;background:transparent}
+.shell[data-layout=sidebar] .tabs button[aria-selected=true]{border-color:var(--accent);background:var(--card)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.danger{color:var(--bad);border-color:var(--bad)}
+.note.warn{color:var(--warn)}
+.sub.snippet{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.row-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;min-width:0}
+.row-main .name,.row-main strong{overflow-wrap:anywhere}
+.handle{color:var(--muted)}
+.chip.ok{color:var(--ok);border-color:var(--ok)}
+.chip[data-state=awaiting-approval],.chip[data-state=blocked],.chip[data-priority=high],.chip[data-severity=medium],.chip[data-pstate=limited],.chip[data-pstate=requires-authorization],.chip[data-stale=true]{color:var(--warn);border-color:var(--warn)}
+.chip[data-state=completed],.chip[data-result=succeeded],.chip[data-pstate=connected],.chip[data-pstate=configured],.chip[data-pstate=available],.chip[data-graph=available],.chip[data-vault=available]{color:var(--ok);border-color:var(--ok)}
+.chip[data-state=failed],.chip[data-state=rejected],.chip[data-result=failed],.chip[data-priority=urgent],.chip[data-severity=high],.chip[data-severity=critical]{color:var(--bad);border-color:var(--bad)}
+.chip[data-state=queued],.chip[data-state=cancelled],.chip[data-pstate=unavailable]{border-style:dashed}
+.chip.evidence code{font-size:11px}
+.chip.evidence .mark{margin-left:6px}
+.chip-button{border-radius:999px;padding:2px 9px;min-height:26px;font-size:11px}
+.link-inline{border:0;background:none;padding:0;min-height:0;color:var(--accent);text-decoration:underline;font:inherit;text-align:left}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.list [role=option]{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-width:0;outline:none}
+.list [role=option]>.chip{align-self:flex-start}
+.list [role=option][aria-selected=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+.list [role=option]:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.split{display:grid;gap:12px;align-items:start}
+.form{display:grid;gap:8px;margin:8px 0}
+.form h2,.form h3{margin:0;outline:none}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;align-items:end}
+.field.full{grid-column:1/-1}
+fieldset.field{border:1px solid var(--line);border-radius:var(--radius);padding:8px;margin:0}
+textarea,input:not([type=checkbox]):not([type=search]):not([type=file]){font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:8px 10px;min-width:0;width:100%}
+textarea{resize:vertical;font:12px/1.5 var(--font-mono,ui-monospace,monospace)}
+.check{display:flex;gap:6px;align-items:flex-start;font-size:12px;color:var(--fg);flex:0 1 auto}
+.check input{margin:2px 0 0;accent-color:var(--accent)}
+.checks{display:grid;gap:4px;max-height:220px;overflow:auto}
+.error:empty{display:none}
+.metrics.summary{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.card[data-known=false] .metric{color:var(--muted)}
+.card .hint{display:block}
+.grid2{display:grid;gap:12px}
+.cards{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.provider-row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.finding{margin:6px 0;display:grid;gap:4px}
+.findings{list-style:none;margin:0;padding:0}
+.detail-text{color:var(--fg);white-space:pre-wrap}
+pre.text{font-size:12px;max-height:320px;overflow:auto}
+.md{font-size:13px;line-height:1.55;overflow-wrap:anywhere;min-width:0}
+.md p,.md li{color:var(--fg);font-size:13px}
+.md .md-heading{margin:10px 0 4px}
+.md pre{background:color-mix(in srgb,var(--line) 35%,transparent);border-radius:6px;padding:8px;overflow:auto}
+.md blockquote{margin:6px 0;padding-left:10px;border-left:3px solid var(--line);color:var(--muted)}
+.md .md-href{margin-left:4px;color:var(--muted)}
+.md .md-image{font-style:italic;color:var(--muted)}
+.md-table{overflow-x:auto;max-width:100%;margin:6px 0}
+.md table{border-collapse:collapse;font-size:12px;min-width:100%}
+.md th,.md td{border:1px solid var(--line);padding:3px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;min-width:6ch}
+@media (max-width:560px){.md table{font-size:11px}.md th,.md td{padding:2px 4px}}
+.scroll{max-height:360px;overflow:auto}
+.clamp{max-height:7.5em;overflow:hidden}
+.preview summary{cursor:pointer;font-size:12px;color:var(--muted);margin:6px 0}
+.copy-text{width:100%}
+.subtabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.subtabs button[aria-selected=true]{color:var(--accent);border-color:var(--accent)}
+.graph-layout{display:grid;gap:10px;align-items:start}
+.graph-tools{display:flex;gap:6px;margin-bottom:6px}
+.graph-tools button{min-height:30px;padding:4px 10px}
+.graph{display:block;width:100%;height:auto;aspect-ratio:640/400;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);touch-action:none;cursor:grab}
+.graph:focus-visible{outline:2px solid var(--accent)}
+.graph-bg{fill:transparent}
+.graph .edge{stroke:var(--line);stroke-width:1}
+.graph .edge.on-path{stroke:var(--accent);stroke-width:2.5}
+.graph .node{cursor:pointer}
+.graph .node circle{fill:var(--c0);stroke:var(--card);stroke-width:1.5}
+.graph .node[data-c="1"] circle{fill:var(--c1)}.graph .node[data-c="2"] circle{fill:var(--c2)}.graph .node[data-c="3"] circle{fill:var(--c3)}
+.graph .node[data-c="4"] circle{fill:var(--c4)}.graph .node[data-c="5"] circle{fill:var(--c5)}.graph .node[data-c="6"] circle{fill:var(--c6)}
+.graph .node[data-c="7"] circle{fill:var(--c7)}.graph .node[data-c=none] circle{fill:var(--muted)}
+.graph .node.focus circle,.graph .node.on-path circle{stroke:var(--accent);stroke-width:3}
+.graph .labels text{font-size:13px;fill:var(--fg);pointer-events:none;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.graph .labels text.focus{font-weight:700}
+.step{font-variant-numeric:tabular-nums;color:var(--muted);min-width:1.5em}
+.neighbors li{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.changes li{display:flex;gap:8px;flex-wrap:wrap}
+.kv{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}
+.policy{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.problems{margin:6px 0;padding-left:18px}
+.dialog-layer{position:fixed;inset:0;background:color-mix(in srgb,#000 45%,transparent);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.dialog{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;max-width:520px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:16px;box-shadow:0 10px 30px color-mix(in srgb,#000 30%,transparent)}
+.dialog h2{margin:0 0 8px;font-size:15px}
+.dialog .actions{justify-content:flex-end;margin-top:12px}
+#dialog-confirm[data-tone=danger]{color:var(--bad);border-color:var(--bad)}
+@media (min-width:480px){.form-grid .field.wide{grid-column:span 2}}
+@media (min-width:720px){.split.has-detail{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.graph-layout{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+@media (min-width:720px){.agents-layout.has-detail{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.detail{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto}}
+@media (max-width:360px){
+ body{padding:12px}
+ .metrics{grid-template-columns:1fr}
+ .counts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ header{flex-direction:column}
+ .controls button{flex:1 1 auto}
+ .session{flex-direction:column;align-items:flex-start}
+ .tabs{gap:4px}
+ .tabs button{padding:4px 8px;flex:1 1 auto}
+ .tree ul{margin-left:5px;padding-left:6px}
+ .row .hint{padding-left:0}
+ .fields{grid-template-columns:minmax(0,1fr)}
+ .fields dd{margin-bottom:4px}
+ .form-grid{grid-template-columns:minmax(0,1fr)}
+ .controls .project-field{flex-basis:100%}
+ .cards{grid-template-columns:minmax(0,1fr)}
+ .graph-tools button{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:no-preference){button{transition:border-color .15s,opacity .15s}}
+</style>
+</head>
+<body>
+<div class="shell" id="shell" data-layout="tabs">
+<header class="topbar">
+ <div><h1 id="app-name"></h1><p><span id="app-subtitle"></span> · <span id="app-version"></span></p></div>
+ <span class="badge" id="connection" data-state="connecting" role="status"></span>
+</header>
+<div class="controls">
+ <label class="field project-field"><span id="project-label"></span><select id="project" disabled></select></label>
+ <button id="refresh" class="primary" disabled></button>
+ <button id="expand" hidden></button>
+</div>
+<div class="auto">
+ <label><input type="checkbox" id="auto-refresh" checked disabled><span id="auto-label"></span></label>
+ <span id="auto-status"></span>
+</div>
+<div class="frame">
+<nav class="tabs" id="tabs" role="tablist" aria-orientation="horizontal">
+ <button role="tab" id="tab-overview" data-tab="overview" aria-controls="view-overview" aria-selected="true"><span class="tab-label"></span><span class="nav-badge" hidden></span></button>
+ <button role="tab" id="tab-agents" data-tab="agents" aria-controls="view-agents" aria-selected="false" tabindex="-1"><span class="tab-label"></span><span class="nav-badge" hidden></span></button>
+ <button role="tab" id="tab-tasks" data-tab="tasks" aria-controls="view-tasks" aria-selected="false" tabindex="-1"><span class="tab-label"></span><span class="nav-badge" hidden></span></button>
+ <button role="tab" id="tab-activity" data-tab="activity" aria-controls="view-activity" aria-selected="false" tabindex="-1"><span class="tab-label"></span><span class="nav-badge" hidden></span></button>
+ <button role="tab" id="tab-knowledge" data-tab="knowledge" aria-controls="view-knowledge" aria-selected="false" tabindex="-1"><span class="tab-label"></span><span class="nav-badge" hidden></span></button>
+ <button role="tab" id="tab-memory" data-tab="memory" aria-controls="view-memory" aria-selected="false" tabindex="-1"><span class="tab-label"></span><span class="nav-badge" hidden></span></button>
+ <button role="tab" id="tab-reports" data-tab="reports" aria-controls="view-reports" aria-selected="false" tabindex="-1"><span class="tab-label"></span><span class="nav-badge" hidden></span></button>
+ <button role="tab" id="tab-integrations" data-tab="integrations" aria-controls="view-integrations" aria-selected="false" tabindex="-1"><span class="tab-label"></span><span class="nav-badge" hidden></span></button>
+ <button role="tab" id="tab-settings" data-tab="settings" aria-controls="view-settings" aria-selected="false" tabindex="-1"><span class="tab-label"></span><span class="nav-badge" hidden></span></button>
+</nav>
+<main class="panels">
+<section id="view-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+ <div class="card onboarding" id="ov-onboarding" hidden></div>
+ <h2 id="ov-summary-heading"></h2>
+ <div class="metrics summary" id="ov-summary"></div>
+ <div class="actions" id="ov-actions" hidden></div>
+ <div class="grid2">
+  <div><h2 id="ov-tasks-heading"></h2><div class="card" id="ov-tasks"></div></div>
+  <div><h2 id="ov-providers-heading"></h2><div class="card" id="ov-providers"></div></div>
+ </div>
+ <h2 id="ov-counts-heading"></h2>
+ <div class="metrics counts" id="ov-counts"></div>
+ <h2 id="ov-engine-heading"></h2>
+ <div class="card" id="ov-engine"></div>
+ <h2 id="ov-running-heading"></h2>
+ <div id="ov-running"></div>
+ <h2 id="ov-activity-heading"></h2>
+ <div id="ov-activity"></div>
+ <h2 id="ov-workspace-heading"></h2>
+ <div class="card" id="ov-workspace"><p id="ov-cli"></p><div id="ov-knowledge"></div></div>
+</section>
+<section id="view-agents" role="tabpanel" aria-labelledby="tab-agents" tabindex="0" hidden>
+ <div class="filters">
+  <label class="field wide"><span id="agent-search-label"></span><input type="search" id="agent-search" autocomplete="off" spellcheck="false"></label>
+  <label class="field"><span id="filter-state-label"></span><select id="filter-state"></select></label>
+  <label class="field"><span id="filter-provenance-label"></span><select id="filter-provenance"></select></label>
+  <label class="field"><span id="filter-background-label"></span><select id="filter-background"></select></label>
+ </div>
+ <details class="legend"><summary id="legend-summary"></summary><ul id="legend"></ul></details>
+ <p class="count" id="agents-count" aria-live="polite"></p>
+ <div class="agents-layout" id="agents-layout">
+  <div id="agents-tree"></div>
+  <aside id="agent-detail" class="card detail" aria-labelledby="detail-title" hidden>
+   <div class="detail-head"><h2 id="detail-title" tabindex="-1"></h2><button id="detail-close" type="button"></button></div>
+   <div id="detail-body"></div>
+  </aside>
+ </div>
+ <h2 id="sessions-heading"></h2>
+ <div class="metrics">
+  <div class="card"><span id="total" class="metric">—</span><span class="label" id="label-total"></span></div>
+  <div class="card"><span id="idle" class="metric">—</span><span class="label" id="label-idle"></span></div>
+ </div>
+ <section id="sessions"></section>
+ <p class="hint" id="sessions-hint"></p>
+</section>
+<section id="view-tasks" role="tabpanel" aria-labelledby="tab-tasks" tabindex="0" hidden>
+ <div id="tasks-main">
+  <div class="filters">
+   <label class="field"><span id="tasks-state-label"></span><select id="tasks-state"></select></label>
+   <label class="field"><span id="tasks-priority-label"></span><select id="tasks-priority"></select></label>
+   <button id="tasks-new" type="button" class="primary" hidden></button>
+  </div>
+  <p class="sub" id="tasks-scheduler"></p>
+  <div id="tasks-notes"></div>
+  <p class="count" id="tasks-count" aria-live="polite"></p>
+  <div class="split" id="tasks-layout">
+   <div><div id="tasks-list"></div><button id="tasks-more" type="button" hidden></button></div>
+   <aside id="task-detail" class="card detail" aria-labelledby="task-detail-title" hidden>
+    <div class="detail-head"><h2 id="task-detail-title" tabindex="-1"></h2><button id="task-detail-close" type="button"></button></div>
+    <div class="actions" id="task-detail-actions"></div>
+    <div id="task-detail-body"></div>
+   </aside>
+  </div>
+ </div>
+ <form id="task-form" class="card form" hidden novalidate>
+  <h2 id="task-form-title" tabindex="-1"></h2>
+  <div class="form-grid">
+   <label class="field"><span id="tf-project-label"></span><select id="tf-project"></select></label>
+   <label class="field wide"><span id="tf-title-label"></span><input id="tf-title" maxlength="120" autocomplete="off"></label>
+   <label class="field full"><span id="tf-instructions-label"></span><textarea id="tf-instructions" rows="6" maxlength="8000"></textarea></label>
+   <label class="field"><span id="tf-kind-label"></span><select id="tf-kind"></select></label>
+   <label class="field"><span id="tf-provider-label"></span><select id="tf-provider"></select></label>
+   <label class="field"><span id="tf-profile-label"></span><select id="tf-profile"></select></label>
+   <label class="field"><span id="tf-access-label"></span><select id="tf-access"></select></label>
+   <label class="field"><span id="tf-priority-label"></span><select id="tf-priority"></select></label>
+   <fieldset class="field full"><legend id="tf-depends-label"></legend><div id="tf-depends" class="checks"></div></fieldset>
+   <fieldset class="field full"><legend id="tf-context-label"></legend><div id="tf-context" class="checks"></div></fieldset>
+   <label class="check full"><input type="checkbox" id="tf-memory"><span id="tf-memory-label"></span></label>
+  </div>
+  <div id="tf-policy"></div>
+  <p id="tf-error" class="error" role="alert"></p>
+  <div class="actions"><button id="tf-submit" type="submit" class="primary"></button><button id="tf-cancel" type="button"></button></div>
+ </form>
+</section>
+<section id="view-activity" role="tabpanel" aria-labelledby="tab-activity" tabindex="0" hidden>
+ <div class="filters">
+  <label class="field"><span id="activity-kind-label"></span><select id="activity-kind"></select></label>
+  <label class="field"><span id="activity-scope-label"></span><select id="activity-scope"></select></label>
+ </div>
+ <details class="legend"><summary id="activity-legend-summary"></summary><ul id="activity-legend"></ul></details>
+ <p class="count" id="activity-count"></p>
+ <div id="activity"></div>
+ <button id="activity-more" type="button" hidden></button>
+ <p id="activity-note" class="note"></p>
+ <div id="activity-tasks-section" hidden>
+  <h2 id="activity-tasks-heading"></h2>
+  <div id="activity-tasks"></div>
+  <button id="activity-tasks-more" type="button" hidden></button>
+ </div>
+</section>
+<section id="view-knowledge" role="tabpanel" aria-labelledby="tab-knowledge" tabindex="0" hidden>
+ <div class="subtabs" id="kn-tabs" role="tablist">
+  <button role="tab" id="kn-tab-graph" data-subtab="graph" aria-controls="kn-graph" aria-selected="false"></button>
+  <button role="tab" id="kn-tab-vault" data-subtab="vault" aria-controls="kn-vault" aria-selected="false" tabindex="-1"></button>
+ </div>
+ <section id="kn-graph" role="tabpanel" aria-labelledby="kn-tab-graph">
+  <div id="kn-status"></div>
+  <h3 id="knowledge-heading"></h3><p id="knowledge-body" class="sub"></p>
+  <div id="knowledge" class="card"></div>
+  <div id="kn-graph-blocker"></div>
+  <div id="kn-graph-main">
+   <form class="filters" id="kn-search-form">
+    <label class="field wide"><span id="kn-query-label"></span><input type="search" id="kn-query" maxlength="200" autocomplete="off"></label>
+    <button id="kn-search" type="submit"></button>
+    <button id="kn-summary-btn" type="button"></button>
+   </form>
+   <form class="filters" id="kn-path-form">
+    <label class="field"><span id="kn-from-label"></span><input id="kn-from" maxlength="300" autocomplete="off"></label>
+    <label class="field"><span id="kn-to-label"></span><input id="kn-to" maxlength="300" autocomplete="off"></label>
+    <button id="kn-path" type="submit"></button>
+   </form>
+   <p class="sub" id="kn-path-hint"></p>
+   <p class="count" id="kn-view-title" aria-live="polite"></p>
+   <div class="graph-layout">
+    <div>
+     <div class="graph-tools" id="kn-graph-tools" hidden><button id="kn-zoom-in" type="button"></button><button id="kn-zoom-out" type="button"></button><button id="kn-zoom-reset" type="button"></button></div>
+     <div id="kn-canvas"></div>
+     <p class="sub" id="kn-graph-hint"></p>
+    </div>
+    <div><h3 id="kn-nodes-heading"></h3><div id="kn-nodes"></div></div>
+   </div>
+   <div id="kn-detail"></div>
+   <div id="kn-summary"></div>
+  </div>
+ </section>
+ <section id="kn-vault" role="tabpanel" aria-labelledby="kn-tab-vault" hidden>
+  <div id="kn-vault-blocker"></div>
+  <div id="kn-vault-main">
+   <div class="card" id="vault-status"></div>
+   <form class="filters" id="vault-search-form">
+    <label class="field wide"><span id="vault-query-label"></span><input type="search" id="vault-query" maxlength="200" autocomplete="off"></label>
+    <button id="vault-search" type="submit"></button>
+    <button id="vault-recent" type="button"></button>
+    <button id="vault-tags" type="button"></button>
+   </form>
+   <p class="count" id="vault-view-title" aria-live="polite"></p>
+   <div class="split" id="vault-layout">
+    <div id="vault-list"></div>
+    <article id="vault-note" class="card detail" aria-labelledby="vault-note-title" hidden>
+     <div class="detail-head"><h2 id="vault-note-title" tabindex="-1"></h2><button id="vault-note-close" type="button"></button></div>
+     <div id="vault-note-body"></div>
+    </article>
+   </div>
+  </div>
+ </section>
+</section>
+<section id="view-memory" role="tabpanel" aria-labelledby="tab-memory" tabindex="0" hidden>
+ <div id="mem-blocker"></div>
+ <div id="mem-main">
+  <form class="filters" id="mem-filters">
+   <label class="field wide"><span id="mem-query-label"></span><input type="search" id="mem-query" maxlength="200" autocomplete="off"></label>
+   <label class="field"><span id="mem-type-label"></span><select id="mem-type"></select></label>
+   <label class="check"><input type="checkbox" id="mem-archived"><span id="mem-archived-label"></span></label>
+   <button id="mem-search" type="submit"></button>
+   <button id="mem-add" type="button" class="primary" hidden></button>
+  </form>
+  <div class="chips" id="mem-totals"></div>
+  <h2 id="mem-pending-heading" tabindex="-1"></h2>
+  <div id="mem-pending"></div>
+  <h2 id="mem-records-heading" tabindex="-1"></h2>
+  <p class="count" id="mem-count" aria-live="polite"></p>
+  <div class="split" id="mem-layout">
+   <div><div id="mem-list"></div><button id="mem-more" type="button" hidden></button></div>
+   <aside id="mem-detail" class="card detail" aria-labelledby="mem-detail-title" hidden>
+    <div class="detail-head"><h2 id="mem-detail-title" tabindex="-1"></h2><button id="mem-detail-close" type="button"></button></div>
+    <div class="actions" id="mem-detail-actions"></div>
+    <div id="mem-detail-body"></div>
+   </aside>
+  </div>
+  <div id="mem-context-section">
+   <h2 id="mem-context-heading"></h2>
+   <p class="sub" id="mem-context-hint"></p>
+   <form class="filters" id="mem-context-form">
+    <label class="field wide"><span id="mem-purpose-label"></span><input id="mem-purpose" maxlength="200" autocomplete="off"></label>
+    <button id="mem-context-run" type="submit"></button>
+   </form>
+   <div id="mem-context"></div>
+  </div>
+ </div>
+ <form id="mem-form" class="card form" hidden novalidate>
+  <h2 id="mem-form-title" tabindex="-1"></h2>
+  <div class="form-grid">
+   <label class="field"><span id="mf-type-label"></span><select id="mf-type"></select></label>
+   <label class="field wide"><span id="mf-title-label"></span><input id="mf-title" maxlength="160" autocomplete="off"></label>
+   <label class="field full"><span id="mf-body-label"></span><textarea id="mf-body" rows="8" maxlength="8000"></textarea></label>
+   <label class="field full"><span id="mf-tags-label"></span><input id="mf-tags" autocomplete="off"></label>
+  </div>
+  <p id="mf-error" class="error" role="alert"></p>
+  <div class="actions"><button id="mf-submit" type="submit" class="primary"></button><button id="mf-cancel" type="button"></button></div>
+ </form>
+</section>
+<section id="view-reports" role="tabpanel" aria-labelledby="tab-reports" tabindex="0" hidden>
+ <div id="rep-blocker"></div>
+ <div id="rep-main">
+  <div id="rep-report-section">
+   <h2 id="rep-heading"></h2>
+   <p class="sub" id="rep-intro"></p>
+   <fieldset class="field full"><legend id="rep-pick-label"></legend><div id="rep-picker" class="checks"></div></fieldset>
+   <p class="count" id="rep-pick-count" aria-live="polite"></p>
+   <div class="filters">
+    <label class="field wide"><span id="rep-title-label"></span><input id="rep-title" maxlength="120" autocomplete="off"></label>
+    <button id="rep-generate" type="button" class="primary" disabled></button>
+   </div>
+   <div id="rep-output"></div>
+  </div>
+  <h2 id="ho-heading"></h2>
+  <p class="sub" id="ho-intro"></p>
+  <div id="ho-blocker"></div>
+  <div id="ho-main">
+   <div class="filters">
+    <label class="field"><span id="ho-target-label"></span><select id="ho-target"></select></label>
+    <label class="field wide"><span id="ho-purpose-label"></span><input id="ho-purpose" maxlength="200" autocomplete="off"></label>
+    <label class="check"><input type="checkbox" id="ho-memory" checked><span id="ho-memory-label"></span></label>
+    <button id="ho-create" type="button" class="primary"></button>
+   </div>
+   <div id="ho-output"></div>
+  </div>
+ </div>
+ <h2 id="reports-heading"></h2>
+ <pre id="report" class="card"></pre>
+ <p id="reports-body"></p>
+</section>
+<section id="view-integrations" role="tabpanel" aria-labelledby="tab-integrations" tabindex="0" hidden>
+ <div class="panel-head"><h2 id="int-heading"></h2><button id="int-refresh" type="button" hidden></button></div>
+ <p class="sub" id="int-intro"></p>
+ <div id="int-cards"></div>
+</section>
+<section id="view-settings" role="tabpanel" aria-labelledby="tab-settings" tabindex="0" hidden>
+ <div id="set-blocker"></div>
+ <div id="set-main">
+  <div id="set-registry"></div>
+  <p id="set-error" class="error" role="alert"></p>
+  <h2 id="set-projects-heading"></h2>
+  <div id="set-projects"></div>
+  <button id="set-project-add" type="button" hidden></button>
+  <form id="set-project-form" class="card form" hidden novalidate>
+   <h3 id="spf-heading" tabindex="-1"></h3>
+   <div class="form-grid">
+    <label class="field"><span id="spf-id-label"></span><input id="spf-id" maxlength="32" autocomplete="off" spellcheck="false"></label>
+    <label class="field"><span id="spf-label-label"></span><input id="spf-label" maxlength="60" autocomplete="off"></label>
+    <label class="field full"><span id="spf-description-label"></span><textarea id="spf-description" rows="2" maxlength="280"></textarea></label>
+    <label class="field full"><span id="spf-roots-label"></span><textarea id="spf-roots" rows="3" spellcheck="false"></textarea></label>
+    <label class="field wide"><span id="spf-vault-label"></span><input id="spf-vault" maxlength="512" autocomplete="off" spellcheck="false"></label>
+    <label class="check"><input type="checkbox" id="spf-graphify"><span id="spf-graphify-label"></span></label>
+    <label class="field"><span id="spf-concurrent-label"></span><input type="number" id="spf-concurrent" min="1" max="4" step="1"></label>
+    <label class="field"><span id="spf-timeout-label"></span><input type="number" id="spf-timeout" min="1" max="120" step="1"></label>
+    <label class="field"><span id="spf-budget-label"></span><input type="number" id="spf-budget" min="0.01" max="20" step="0.01"></label>
+    <label class="field"><span id="spf-turns-label"></span><input type="number" id="spf-turns" min="1" max="200" step="1"></label>
+    <label class="field"><span id="spf-retention-label"></span><input type="number" id="spf-retention" min="1" max="3650" step="1"></label>
+   </div>
+   <p class="sub" id="spf-hint"></p>
+   <p id="spf-error" class="error" role="alert"></p>
+   <div class="actions"><button id="spf-submit" type="submit" class="primary"></button><button id="spf-cancel" type="button"></button></div>
+  </form>
+  <h2 id="set-policies-heading"></h2>
+  <p class="sub" id="set-policies-intro"></p>
+  <div id="set-policies"></div>
+  <h2 id="set-profiles-heading"></h2>
+  <div id="set-profiles"></div>
+  <button id="set-profile-add" type="button" hidden></button>
+  <form id="set-profile-form" class="card form" hidden novalidate>
+   <h3 id="sxf-heading" tabindex="-1"></h3>
+   <div class="form-grid">
+    <label class="field"><span id="sxf-id-label"></span><input id="sxf-id" maxlength="32" autocomplete="off" spellcheck="false"></label>
+    <label class="field"><span id="sxf-label-label"></span><input id="sxf-label" maxlength="60" autocomplete="off"></label>
+    <label class="field"><span id="sxf-provider-label"></span><select id="sxf-provider"></select></label>
+    <label class="field"><span id="sxf-role-label"></span><select id="sxf-role"></select></label>
+    <label class="field"><span id="sxf-model-label"></span><input id="sxf-model" maxlength="64" autocomplete="off" spellcheck="false"></label>
+    <fieldset class="field full"><legend id="sxf-projects-label"></legend><div id="sxf-projects" class="checks"></div></fieldset>
+    <label class="field full"><span id="sxf-instructions-label"></span><textarea id="sxf-instructions" rows="4" maxlength="4000"></textarea></label>
+   </div>
+   <p class="sub" id="sxf-hint"></p>
+   <p id="sxf-error" class="error" role="alert"></p>
+   <div class="actions"><button id="sxf-submit" type="submit" class="primary"></button><button id="sxf-cancel" type="button"></button></div>
+  </form>
+  <h2 id="set-prefs-heading"></h2>
+  <form id="set-prefs" class="card form" novalidate>
+   <div class="form-grid">
+    <label class="field"><span id="pref-theme-label"></span><select id="pref-theme"></select></label>
+    <label class="field"><span id="pref-interval-label"></span><input type="number" id="pref-interval" min="10" max="300" step="1"></label>
+    <label class="field"><span id="pref-project-label"></span><select id="pref-project"></select></label>
+    <label class="check"><input type="checkbox" id="pref-auto"><span id="pref-auto-label"></span></label>
+   </div>
+   <p id="pref-error" class="error" role="alert"></p>
+   <div class="actions"><button id="pref-submit" type="submit" class="primary"></button></div>
+  </form>
+  <div id="set-export">
+   <h2 id="set-export-heading"></h2>
+   <div class="card">
+    <fieldset class="field"><legend id="exp-scopes-label"></legend><div id="exp-scopes" class="checks"></div></fieldset>
+    <p class="sub" id="exp-hint"></p>
+    <div class="actions"><button id="exp-run" type="button"></button></div>
+    <div id="exp-output"></div>
+   </div>
+  </div>
+  <div id="set-import">
+   <h2 id="set-import-heading"></h2>
+   <div class="card">
+    <label class="field full"><span id="imp-text-label"></span><textarea id="imp-text" rows="6" spellcheck="false"></textarea></label>
+    <label class="field"><span id="imp-file-label"></span><input type="file" id="imp-file" accept="application/json,.json"></label>
+    <div class="actions"><button id="imp-validate" type="button"></button><button id="imp-apply" type="button" class="primary" disabled></button></div>
+    <div id="imp-report"></div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+</div>
+<div id="message" role="status" aria-live="polite"></div>
+<footer>
+ <span id="footer-readonly"></span><br><span id="footer-hierarchy"></span>
+ <div class="meta"><span id="stamp"></span><span id="server-version"></span></div>
+</footer>
+</div>
+<div id="dialog-layer" class="dialog-layer" hidden>
+ <div id="dialog" class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-body">
+  <h2 id="dialog-title"></h2>
+  <div id="dialog-body"></div>
+  <div class="actions"><button id="dialog-cancel" type="button"></button><button id="dialog-confirm" type="button" class="primary"></button></div>
+ </div>
+</div>
+<!--APP_SCRIPT-->
+</body>
+</html>

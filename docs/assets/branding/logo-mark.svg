@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="t d" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">
+<title id="t">Agent Workspace mark</title><desc id="d">Diamond root with three subordinate nodes, without the app tile.</desc><defs><linearGradient id="diamond" x1="0%" y1="0%" x2="75%" y2="100%"><stop stop-color="#E0D4FF"/><stop offset=".48" stop-color="#BCA4FF"/><stop offset="1" stop-color="#9572E9"/></linearGradient>
+<linearGradient id="stem" gradientUnits="userSpaceOnUse" x1="256" y1="149" x2="256" y2="394"><stop stop-color="#A78BEC"/><stop offset=".65" stop-color="#ACB8D7"/><stop offset="1" stop-color="#A6F5C1"/></linearGradient>
+<linearGradient id="arms" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#9E83E1"/><stop offset="1" stop-color="#C7BEDF"/></linearGradient>
+<linearGradient id="tile" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#22212E"/><stop offset="1" stop-color="#101016"/></linearGradient>
+<radialGradient id="tilehalo" cx="50%" cy="30%" r="60%"><stop stop-color="#A58AE8" stop-opacity=".19"/><stop offset="1" stop-color="#A58AE8" stop-opacity="0"/></radialGradient></defs>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M256 155 116 315 M256 155 396 315" stroke="url(#arms)" stroke-width="15"/>
+<path d="M256 155 V390" stroke="url(#stem)" stroke-width="15"/>
+</g>
+<g fill="#17161F" stroke="#F0EDF7" stroke-width="12"><circle cx="116" cy="322" r="30"/><circle cx="396" cy="322" r="30"/></g>
+<circle cx="256" cy="394" r="30" fill="#17161F" stroke="#A6F5C1" stroke-width="13"/>
+<path d="M256 77 328 149 256 221 184 149Z" fill="url(#diamond)" stroke="#D8C6FF" stroke-opacity=".38" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

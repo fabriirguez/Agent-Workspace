@@ -1,0 +1,1258 @@
+{
+  "date": "2026-12-13",
+  "cli": "Claude Code 2.1.346 (native)",
+  "model": "haiku",
+  "isolation": "throwaway lab project; --settings with probe hooks only; --setting-sources local; --strict-mcp-config; explicit read-only tool allowlist; clean environment",
+  "note": "Records are normalized by probe/agent-events/normalize.mjs. Identifiers are keyed pseudonyms relabelled per experiment (S=session, A=agent, T=tool use, P=hook parent process); the key was deleted after the run. Times are milliseconds from the first record. No prompts, outputs, paths or raw identifiers are included.",
+  "experiments": [
+    {
+      "name": "parallel-nested-resume-sigterm",
+      "generatedBy": "probe/agent-events/lab.mjs",
+      "cli": "2.1.346",
+      "runs": [
+        {
+          "label": "parallel-and-nested",
+          "exitCode": 0,
+          "killed": null,
+          "elapsedMs": 17993,
+          "stderrBytes": 0,
+          "summary": {
+            "isError": false,
+            "subtype": "success",
+            "turns": 4,
+            "costUsd": 0.00462175,
+            "durationMs": 15467
+          }
+        },
+        {
+          "label": "resume-session-and-subagent",
+          "exitCode": 0,
+          "killed": null,
+          "elapsedMs": 4579,
+          "stderrBytes": 0,
+          "summary": {
+            "isError": false,
+            "subtype": "success",
+            "turns": 1,
+            "costUsd": 0.005886385000000001,
+            "durationMs": 698
+          }
+        },
+        {
+          "label": "terminated-during-subagent",
+          "exitCode": 143,
+          "killed": "SIGTERM",
+          "elapsedMs": 3619,
+          "stderrBytes": 0,
+          "summary": null
+        }
+      ],
+      "records": [
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "SessionStart",
+          "session": "S1",
+          "agent": null,
+          "agentType": null,
+          "process": "P1",
+          "fields": [
+            "cwd",
+            "hook_event_name",
+            "session_id",
+            "source",
+            "transcript_path"
+          ],
+          "source": "startup",
+          "atMs": 0
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "PreToolUse",
+          "session": "S1",
+          "agent": null,
+          "agentType": null,
+          "process": "P1",
+          "fields": [
+            "context_window",
+            "cwd",
+            "effort",
+            "hook_event_name",
+            "model",
+            "permission_mode",
+            "prompt_id",
+            "session_id",
+            "tool_input",
+            "tool_name",
+            "tool_use_id",
+            "transcript_path"
+          ],
+          "tool": "Agent",
+          "toolUse": "T1",
+          "inputFields": [
+            "description",
+            "prompt",
+            "run_in_background",
+            "subagent_type"
+          ],
+          "spawn": {
+            "subagentType": "probe-reader",
+            "background": true,
+            "resume": null
+          },
+          "atMs": 1537
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "SubagentStart",
+          "session": "S1",
+          "agent": "A1",
+          "agentType": "probe-reader",
+          "process": "P1",
+          "fields": [
+            "agent_id",
+            "agent_type",
+            "cwd",
+            "hook_event_name",
+            "prompt_id",
+            "session_id",
+            "transcript_path"
+          ],
+          "atMs": 1629
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "PostToolUse",
+          "session": "S1",
+          "agent": null,
+          "agentType": null,
+          "process": "P1",
+          "fields": [
+            "context_window",
+            "cwd",
+            "duration_ms",
+            "effort",
+            "hook_event_name",
+            "model",
+            "permission_mode",
+            "prompt_id",
+            "session_id",
+            "tool_input",
+            "tool_name",
+            "tool_response",
+            "tool_use_id",
+            "transcript_path"
+          ],
+          "tool": "Agent",
+          "toolUse": "T1",
+          "inputFields": [
+            "description",
+            "prompt",
+            "run_in_background",
+            "subagent_type"
+          ],
+          "spawn": {
+            "subagentType": "probe-reader",
+            "background": true,
+            "resume": null
+          },
+          "responseFields": [
+            "agentId",
+            "canContinueAgent",
+            "canReadOutputFile",
+            "description",
+            "isAsync",
+            "outputFile",
+            "prompt",
+            "resolvedModel",
+            "status"
+          ],
+          "result": {
+            "agent": "A1",
+            "status": "async_launched"
+          },
+          "atMs": 1630
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "PreToolUse",
+          "session": "S1",
+          "agent": null,
+          "agentType": null,
+          "process": "P1",
+          "fields": [
+            "context_window",
+            "cwd",
+            "effort",
+            "hook_event_name",
+            "model",
+            "permission_mode",
+            "prompt_id",
+            "session_id",
+            "tool_input",
+            "tool_name",
+            "tool_use_id",
+            "transcript_path"
+          ],
+          "tool": "Agent",
+          "toolUse": "T2",
+          "inputFields": [
+            "description",
+            "prompt",
+            "run_in_background",
+            "subagent_type"
+          ],
+          "spawn": {
+            "subagentType": "probe-reader",
+            "background": false,
+            "resume": null
+          },
+          "atMs": 1878
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "SubagentStart",
+          "session": "S1",
+          "agent": "A2",
+          "agentType": "probe-reader",
+          "process": "P1",
+          "fields": [
+            "agent_id",
+            "agent_type",
+            "cwd",
+            "hook_event_name",
+            "prompt_id",
+            "session_id",
+            "transcript_path"
+          ],
+          "atMs": 1946
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "SubagentStop",
+          "session": "S1",
+          "agent": "A1",
+          "agentType": "probe-reader",
+          "process": "P1",
+          "fields": [
+            "agent_id",
+            "agent_transcript_path",
+            "agent_type",
+            "background_tasks",
+            "context_window",
+            "cwd",
+            "effort",
+            "hook_event_name",
+            "last_assistant_message",
+            "model",
+            "permission_mode",
+            "prompt_id",
+            "session_crons",
+            "session_id",
+            "stop_hook_active",
+            "transcript_path"
+          ],
+          "stopHookActive": false,
+          "atMs": 4046
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "SubagentStop",
+          "session": "S1",
+          "agent": "A2",
+          "agentType": "probe-reader",
+          "process": "P1",
+          "fields": [
+            "agent_id",
+            "agent_transcript_path",
+            "agent_type",
+            "background_tasks",
+            "context_window",
+            "cwd",
+            "effort",
+            "hook_event_name",
+            "last_assistant_message",
+            "model",
+            "permission_mode",
+            "prompt_id",
+            "session_crons",
+            "session_id",
+            "stop_hook_active",
+            "transcript_path"
+          ],
+          "stopHookActive": false,
+          "atMs": 5004
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "PostToolUse",
+          "session": "S1",
+          "agent": null,
+          "agentType": null,
+          "process": "P1",
+          "fields": [
+            "context_window",
+            "cwd",
+            "duration_ms",
+            "effort",
+            "hook_event_name",
+            "model",
+            "permission_mode",
+            "prompt_id",
+            "session_id",
+            "tool_input",
+            "tool_name",
+            "tool_response",
+            "tool_use_id",
+            "transcript_path"
+          ],
+          "tool": "Agent",
+          "toolUse": "T2",
+          "inputFields": [
+            "description",
+            "prompt",
+            "run_in_background",
+            "subagent_type"
+          ],
+          "spawn": {
+            "subagentType": "probe-reader",
+            "background": false,
+            "resume": null
+          },
+          "responseFields": [
+            "adviceNotes",
+            "agentId",
+            "agentType",
+            "canContinueAgent",
+            "content",
+            "harnessNoteCount",
+            "harnessSectionHash",
+            "harnessTailCount",
+            "prompt",
+            "resolvedModel",
+            "status",
+            "toolStats",
+            "toolsUsed",
+            "toolsUsedLine",
+            "totalDurationMs",
+            "totalTokens",
+            "totalToolUseCount",
+            "usage"
+          ],
+          "result": {
+            "agent": "A2",
+            "status": "completed"
+          },
+          "atMs": 5070
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "PreToolUse",
+          "session": "S1",
+          "agent": null,
+          "agentType": null,
+          "process": "P1",
+          "fields": [
+            "context_window",
+            "cwd",
+            "effort",
+            "hook_event_name",
+            "model",
+            "permission_mode",
+            "prompt_id",
+            "session_id",
+            "tool_input",
+            "tool_name",
+            "tool_use_id",
+            "transcript_path"
+          ],
+          "tool": "Agent",
+          "toolUse": "T3",
+          "inputFields": [
+            "description",
+            "prompt",
+            "run_in_background",
+            "subagent_type"
+          ],
+          "spawn": {
+            "subagentType": "probe-coordinator",
+            "background": false,
+            "resume": null
+          },
+          "atMs": 6756
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "SubagentStart",
+          "session": "S1",
+          "agent": "A3",
+          "agentType": "probe-coordinator",
+          "process": "P1",
+          "fields": [
+            "agent_id",
+            "agent_type",
+            "cwd",
+            "hook_event_name",
+            "prompt_id",
+            "session_id",
+            "transcript_path"
+          ],
+          "atMs": 6822
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "PreToolUse",
+          "session": "S1",
+          "agent": "A3",
+          "agentType": "probe-coordinator",
+          "process": "P1",
+          "fields": [
+            "agent_id",
+            "agent_type",
+            "context_window",
+            "cwd",
+            "effort",
+            "hook_event_name",
+            "model",
+            "permission_mode",
+            "prompt_id",
+            "session_id",
+            "tool_input",
+            "tool_name",
+            "tool_use_id",
+            "transcript_path"
+          ],
+          "tool": "Agent",
+          "toolUse": "T4",
+          "inputFields": [
+            "description",
+            "prompt",
+            "run_in_background",
+            "subagent_type"
+          ],
+          "spawn": {
+            "subagentType": "probe-reader",
+            "background": false,
+            "resume": null
+          },
+          "atMs": 11129
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "SubagentStart",
+          "session": "S1",
+          "agent": "A4",
+          "agentType": "probe-reader",
+          "process": "P1",
+          "fields": [
+            "agent_id",
+            "agent_type",
+            "cwd",
+            "hook_event_name",
+            "prompt_id",
+            "session_id",
+            "transcript_path"
+          ],
+          "atMs": 11192
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "SubagentStop",
+          "session": "S1",
+          "agent": "A4",
+          "agentType": "probe-reader",
+          "process": "P1",
+          "fields": [
+            "agent_id",
+            "agent_transcript_path",
+            "agent_type",
+            "background_tasks",
+            "context_window",
+            "cwd",
+            "effort",
+            "hook_event_name",
+            "last_assistant_message",
+            "model",
+            "permission_mode",
+            "prompt_id",
+            "session_crons",
+            "session_id",
+            "stop_hook_active",
+            "transcript_path"
+          ],
+          "stopHookActive": false,
+          "atMs": 12853
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "PostToolUse",
+          "session": "S1",
+          "agent": "A3",
+          "agentType": "probe-coordinator",
+          "process": "P1",
+          "fields": [
+            "agent_id",
+            "agent_type",
+            "context_window",
+            "cwd",
+            "duration_ms",
+            "effort",
+            "hook_event_name",
+            "model",
+            "permission_mode",
+            "prompt_id",
+            "session_id",
+            "tool_input",
+            "tool_name",
+            "tool_response",
+            "tool_use_id",
+            "transcript_path"
+          ],
+          "tool": "Agent",
+          "toolUse": "T4",
+          "inputFields": [
+            "description",
+            "prompt",
+            "run_in_background",
+            "subagent_type"
+          ],
+          "spawn": {
+            "subagentType": "probe-reader",
+            "background": false,
+            "resume": null
+          },
+          "responseFields": [
+            "adviceNotes",
+            "agentId",
+            "agentType",
+            "canContinueAgent",
+            "content",
+            "harnessNoteCount",
+            "harnessSectionHash",
+            "harnessTailCount",
+            "prompt",
+            "resolvedModel",
+            "status",
+            "toolStats",
+            "toolsUsed",
+            "toolsUsedLine",
+            "totalDurationMs",
+            "totalTokens",
+            "totalToolUseCount",
+            "usage"
+          ],
+          "result": {
+            "agent": "A4",
+            "status": "completed"
+          },
+          "atMs": 12924
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "SubagentStop",
+          "session": "S1",
+          "agent": "A3",
+          "agentType": "probe-coordinator",
+          "process": "P1",
+          "fields": [
+            "agent_id",
+            "agent_transcript_path",
+            "agent_type",
+            "background_tasks",
+            "context_window",
+            "cwd",
+            "effort",
+            "hook_event_name",
+            "last_assistant_message",
+            "model",
+            "permission_mode",
+            "prompt_id",
+            "session_crons",
+            "session_id",
+            "stop_hook_active",
+            "transcript_path"
+          ],
+          "stopHookActive": false,
+          "atMs": 13877
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "PostToolUse",
+          "session": "S1",
+          "agent": null,
+          "agentType": null,
+          "process": "P1",
+          "fields": [
+            "context_window",
+            "cwd",
+            "duration_ms",
+            "effort",
+            "hook_event_name",
+            "model",
+            "permission_mode",
+            "prompt_id",
+            "session_id",
+            "tool_input",
+            "tool_name",
+            "tool_response",
+            "tool_use_id",
+            "transcript_path"
+          ],
+          "tool": "Agent",
+          "toolUse": "T3",
+          "inputFields": [
+            "description",
+            "prompt",
+            "run_in_background",
+            "subagent_type"
+          ],
+          "spawn": {
+            "subagentType": "probe-coordinator",
+            "background": false,
+            "resume": null
+          },
+          "responseFields": [
+            "adviceNotes",
+            "agentId",
+            "agentType",
+            "canContinueAgent",
+            "content",
+            "harnessNoteCount",
+            "harnessSectionHash",
+            "harnessTailCount",
+            "prompt",
+            "resolvedModel",
+            "status",
+            "toolsUsed",
+            "totalDurationMs",
+            "totalTokens",
+            "totalToolUseCount",
+            "usage"
+          ],
+          "result": {
+            "agent": "A3",
+            "status": "completed"
+          },
+          "atMs": 13942
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "Stop",
+          "session": "S1",
+          "agent": null,
+          "agentType": null,
+          "process": "P1",
+          "fields": [
+            "background_tasks",
+            "context_window",
+            "cwd",
+            "effort",
+            "hook_event_name",
+            "last_assistant_message",
+            "model",
+            "permission_mode",
+            "prompt_id",
+            "session_crons",
+            "session_id",
+            "stop_hook_active",
+            "transcript_path"
+          ],
+          "stopHookActive": false,
+          "atMs": 15720
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "SessionEnd",
+          "session": "S1",
+          "agent": null,
+          "agentType": null,
+          "process": "P1",
+          "fields": [
+            "cwd",
+            "hook_event_name",
+            "prompt_id",
+            "reason",
+            "session_id",
+            "transcript_path"
+          ],
+          "reason": "other",
+          "atMs": 15797
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "SessionStart",
+          "session": "S1",
+          "agent": null,
+          "agentType": null,
+          "process": "P2",
+          "fields": [
+            "context_tokens",
+            "cwd",
+            "estimated_cache_write_usd",
+            "hook_event_name",
+            "prompt_cache_likely_expired",
+            "seconds_since_last_response",
+            "session_id",
+            "source",
+            "transcript_path"
+          ],
+          "source": "resume",
+          "atMs": 16280
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "PreToolUse",
+          "session": "S1",
+          "agent": null,
+          "agentType": null,
+          "process": "P2",
+          "fields": [
+            "context_window",
+            "cwd",
+            "effort",
+            "hook_event_name",
+            "model",
+            "permission_mode",
+            "prompt_id",
+            "session_id",
+            "tool_input",
+            "tool_name",
+            "tool_use_id",
+            "transcript_path"
+          ],
+          "tool": "SendMessage",
+          "toolUse": "T5",
+          "inputFields": [
+            "content",
+            "message",
+            "recipient",
+            "recipient_kind",
+            "summary",
+            "to",
+            "type"
+          ],
+          "sendTo": "A1",
+          "atMs": 17393
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "PostToolUse",
+          "session": "S1",
+          "agent": null,
+          "agentType": null,
+          "process": "P2",
+          "fields": [
+            "context_window",
+            "cwd",
+            "duration_ms",
+            "effort",
+            "hook_event_name",
+            "model",
+            "permission_mode",
+            "prompt_id",
+            "session_id",
+            "tool_input",
+            "tool_name",
+            "tool_response",
+            "tool_use_id",
+            "transcript_path"
+          ],
+          "tool": "SendMessage",
+          "toolUse": "T5",
+          "inputFields": [
+            "message",
+            "summary",
+            "to"
+          ],
+          "sendTo": "A1",
+          "responseFields": [
+            "message",
+            "pin",
+            "resumedAgentId",
+            "revivedAgentId",
+            "success"
+          ],
+          "result": {
+            "agent": null,
+            "status": null
+          },
+          "atMs": 17474
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "SubagentStart",
+          "session": "S1",
+          "agent": "A1",
+          "agentType": "probe-reader",
+          "process": "P2",
+          "fields": [
+            "agent_id",
+            "agent_type",
+            "cwd",
+            "hook_event_name",
+            "prompt_id",
+            "session_id",
+            "transcript_path"
+          ],
+          "atMs": 17474
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "Stop",
+          "session": "S1",
+          "agent": null,
+          "agentType": null,
+          "process": "P2",
+          "fields": [
+            "background_tasks",
+            "context_window",
+            "cwd",
+            "effort",
+            "hook_event_name",
+            "last_assistant_message",
+            "model",
+            "permission_mode",
+            "prompt_id",
+            "session_crons",
+            "session_id",
+            "stop_hook_active",
+            "transcript_path"
+          ],
+          "stopHookActive": false,
+          "atMs": 18535
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "SubagentStop",
+          "session": "S1",
+          "agent": "A1",
+          "agentType": "probe-reader",
+          "process": "P2",
+          "fields": [
+            "agent_id",
+            "agent_transcript_path",
+            "agent_type",
+            "background_tasks",
+            "context_window",
+            "cwd",
+            "effort",
+            "hook_event_name",
+            "last_assistant_message",
+            "model",
+            "permission_mode",
+            "prompt_id",
+            "session_crons",
+            "session_id",
+            "stop_hook_active",
+            "transcript_path"
+          ],
+          "stopHookActive": false,
+          "atMs": 19373
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "Stop",
+          "session": "S1",
+          "agent": null,
+          "agentType": null,
+          "process": "P2",
+          "fields": [
+            "background_tasks",
+            "context_window",
+            "cwd",
+            "effort",
+            "hook_event_name",
+            "last_assistant_message",
+            "model",
+            "permission_mode",
+            "prompt_id",
+            "session_crons",
+            "session_id",
+            "stop_hook_active",
+            "transcript_path"
+          ],
+          "stopHookActive": false,
+          "atMs": 20087
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "SessionEnd",
+          "session": "S1",
+          "agent": null,
+          "agentType": null,
+          "process": "P2",
+          "fields": [
+            "cwd",
+            "hook_event_name",
+            "prompt_id",
+            "reason",
+            "session_id",
+            "transcript_path"
+          ],
+          "reason": "other",
+          "atMs": 20153
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "SessionStart",
+          "session": "S2",
+          "agent": null,
+          "agentType": null,
+          "process": "P3",
+          "fields": [
+            "cwd",
+            "hook_event_name",
+            "session_id",
+            "source",
+            "transcript_path"
+          ],
+          "source": "startup",
+          "atMs": 20828
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "PreToolUse",
+          "session": "S2",
+          "agent": null,
+          "agentType": null,
+          "process": "P3",
+          "fields": [
+            "context_window",
+            "cwd",
+            "effort",
+            "hook_event_name",
+            "model",
+            "permission_mode",
+            "prompt_id",
+            "session_id",
+            "tool_input",
+            "tool_name",
+            "tool_use_id",
+            "transcript_path"
+          ],
+          "tool": "Agent",
+          "toolUse": "T6",
+          "inputFields": [
+            "description",
+            "prompt",
+            "run_in_background",
+            "subagent_type"
+          ],
+          "spawn": {
+            "subagentType": "probe-reader",
+            "background": false,
+            "resume": null
+          },
+          "atMs": 23354
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "SubagentStart",
+          "session": "S2",
+          "agent": "A5",
+          "agentType": "probe-reader",
+          "process": "P3",
+          "fields": [
+            "agent_id",
+            "agent_type",
+            "cwd",
+            "hook_event_name",
+            "prompt_id",
+            "session_id",
+            "transcript_path"
+          ],
+          "atMs": 23420
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "SessionEnd",
+          "session": "S2",
+          "agent": null,
+          "agentType": null,
+          "process": "P3",
+          "fields": [
+            "cwd",
+            "hook_event_name",
+            "prompt_id",
+            "reason",
+            "session_id",
+            "transcript_path"
+          ],
+          "reason": "other",
+          "atMs": 23565
+        }
+      ],
+      "analysis": {
+        "sessions": [
+          {
+            "id": "S1",
+            "starts": [
+              "startup",
+              "resume"
+            ],
+            "ended": "other"
+          },
+          {
+            "id": "S2",
+            "starts": [
+              "startup"
+            ],
+            "ended": "other"
+          }
+        ],
+        "agents": [
+          {
+            "id": "A1",
+            "type": "probe-reader",
+            "sessions": [
+              "S1"
+            ],
+            "started": true,
+            "stopped": true,
+            "launchedBy": "main:S1",
+            "background": true,
+            "resumedBy": [
+              "main:S1"
+            ],
+            "lifecycle": "stopped"
+          },
+          {
+            "id": "A2",
+            "type": "probe-reader",
+            "sessions": [
+              "S1"
+            ],
+            "started": true,
+            "stopped": true,
+            "launchedBy": "main:S1",
+            "background": false,
+            "resumedBy": [],
+            "lifecycle": "stopped"
+          },
+          {
+            "id": "A3",
+            "type": "probe-coordinator",
+            "sessions": [
+              "S1"
+            ],
+            "started": true,
+            "stopped": true,
+            "launchedBy": "main:S1",
+            "background": false,
+            "resumedBy": [],
+            "lifecycle": "stopped"
+          },
+          {
+            "id": "A4",
+            "type": "probe-reader",
+            "sessions": [
+              "S1"
+            ],
+            "started": true,
+            "stopped": true,
+            "launchedBy": "A3",
+            "background": false,
+            "resumedBy": [],
+            "lifecycle": "stopped"
+          },
+          {
+            "id": "A5",
+            "type": "probe-reader",
+            "sessions": [
+              "S2"
+            ],
+            "started": true,
+            "stopped": false,
+            "launchedBy": null,
+            "background": null,
+            "resumedBy": [],
+            "lifecycle": "no-stop-event"
+          }
+        ],
+        "relations": [
+          {
+            "agent": "A1",
+            "parent": "main:S1",
+            "provenance": "verified-immediate-parent"
+          },
+          {
+            "agent": "A2",
+            "parent": "main:S1",
+            "provenance": "verified-immediate-parent"
+          },
+          {
+            "agent": "A3",
+            "parent": "main:S1",
+            "provenance": "verified-immediate-parent"
+          },
+          {
+            "agent": "A4",
+            "parent": "A3",
+            "provenance": "verified-immediate-parent"
+          },
+          {
+            "agent": "A5",
+            "parent": null,
+            "session": "S2",
+            "provenance": "session-membership"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sigkill",
+      "generatedBy": "probe/agent-events/lab.mjs",
+      "cli": "2.1.346",
+      "runs": [
+        {
+          "label": "killed-during-subagent",
+          "exitCode": null,
+          "killed": "SIGKILL",
+          "elapsedMs": 4048,
+          "stderrBytes": 0,
+          "summary": null
+        }
+      ],
+      "records": [
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "SessionStart",
+          "session": "S1",
+          "agent": null,
+          "agentType": null,
+          "process": "P1",
+          "fields": [
+            "cwd",
+            "hook_event_name",
+            "session_id",
+            "source",
+            "transcript_path"
+          ],
+          "source": "startup",
+          "atMs": 0
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "PreToolUse",
+          "session": "S1",
+          "agent": null,
+          "agentType": null,
+          "process": "P1",
+          "fields": [
+            "context_window",
+            "cwd",
+            "effort",
+            "hook_event_name",
+            "model",
+            "permission_mode",
+            "prompt_id",
+            "session_id",
+            "tool_input",
+            "tool_name",
+            "tool_use_id",
+            "transcript_path"
+          ],
+          "tool": "Agent",
+          "toolUse": "T1",
+          "inputFields": [
+            "description",
+            "prompt",
+            "run_in_background",
+            "subagent_type"
+          ],
+          "spawn": {
+            "subagentType": "probe-reader",
+            "background": false,
+            "resume": null
+          },
+          "atMs": 2179
+        },
+        {
+          "v": 1,
+          "project": "probe-lab",
+          "event": "SubagentStart",
+          "session": "S1",
+          "agent": "A1",
+          "agentType": "probe-reader",
+          "process": "P1",
+          "fields": [
+            "agent_id",
+            "agent_type",
+            "cwd",
+            "hook_event_name",
+            "prompt_id",
+            "session_id",
+            "transcript_path"
+          ],
+          "atMs": 2268
+        }
+      ],
+      "analysis": {
+        "sessions": [
+          {
+            "id": "S1",
+            "starts": [
+              "startup"
+            ],
+            "ended": null
+          }
+        ],
+        "agents": [
+          {
+            "id": "A1",
+            "type": "probe-reader",
+            "sessions": [
+              "S1"
+            ],
+            "started": true,
+            "stopped": false,
+            "launchedBy": null,
+            "background": null,
+            "resumedBy": [],
+            "lifecycle": "no-stop-event"
+          }
+        ],
+        "relations": [
+          {
+            "agent": "A1",
+            "parent": null,
+            "session": "S1",
+            "provenance": "session-membership"
+          }
+        ]
+      }
+    }
+  ]
+}
